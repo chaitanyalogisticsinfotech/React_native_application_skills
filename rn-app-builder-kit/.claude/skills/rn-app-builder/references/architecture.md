@@ -1,19 +1,33 @@
 # Architecture
 
-Use this for new projects only. An existing project keeps its own structure.
+Use this for new and migrated projects. Another existing project keeps its own structure.
 
 ```text
-src/
-  assets/        fonts, images
-  components/    shared UI:  Button/Button.tsx + ButtonStyle.ts
-  container/     screens:    AuthFlow/Login/LoginScreen.tsx + LoginScreenStyle.ts
-  navigation/    navigators and routeNames.ts
-  hooks/         useSomething.ts
-  service/       feature API operations
-  locales/       translation files
-  types/         shared types
-  utils/         api/ (client, endpoints), context/, helpers/, theme/
+MyApp/
+  __tests__/  android/  ios/  docs/  patches/
+  src/
+    assets/        fonts/  Images/
+    components/    shared UI: CustomButton/CustomButton.tsx + CustomButtonStyle.ts
+    config/        APIConfig/index.ts (base URL per environment)
+    constants/
+    container/     screens: AuthFlow/Login/LoginScreen.tsx + LoginScreenStyle.ts
+                   MainFlow/Home/... (sub-screens stay inside their parent)
+    functions/     app-wide functions, push notifications
+    helper/        common styles and constants
+    hooks/
+    locales/       baseLocalization.ts, en.ts (one file per language)
+    navigation/    AppNavigator, AuthNavigator, MainStackNavigator, RootNavigator,
+                   routeNames.ts, safeGoBack.ts
+    service/       feature API operations, sockets
+    types/         shared types, styled.d.ts
+    utils/         api/ (api.ts, endpoints.ts, apiError.ts)
+                   context/contextProvider.tsx
+                   helpers/   formatting, PDF, payments, maps
+                   theme/     colors, fonts, images, index, responsive, screens
+  App.tsx
+  index.js        entry file stays .js
 ```
+Folder names like Login and Home are examples. Create a folder only when it is needed.
 
 Data flow: **Screen → hook → service → API client**. Screens never call Axios directly.
 

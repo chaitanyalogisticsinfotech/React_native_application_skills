@@ -76,3 +76,11 @@ export const useLogin = () => {
 - Use `styled-components/native` in new code (or whatever the existing app uses).
 - Style objects only where a library or animation API requires them; keep them small.
 - No `console.log` in finished code. Remove dead code.
+
+## More rules
+- App and test code is `.ts` / `.tsx`; only the root `index.js` and required tool configs are `.js`.
+- Type the styled-components theme in `src/types/styled.d.ts`. Native modules get typed interfaces.
+- No `StyleSheet.create` or inline styles in new code; if a library needs a style object, keep it in the style file.
+- Colors, fonts, spacing and images come from `utils/theme`; sizes use `responsive.ts`.
+- Route names are constants in one file. Buttons are disabled while submitting.
+- On 401, refresh once and then log out, only if the backend supports refresh.

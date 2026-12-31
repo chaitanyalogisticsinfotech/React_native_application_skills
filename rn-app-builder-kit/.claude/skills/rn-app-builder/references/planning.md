@@ -17,6 +17,7 @@ For each task give: goal, files likely touched, states to handle, how to test, r
 Then stop and wait for approval.
 
 ## Moving a native app (Swift/Kotlin) to React Native
+For Swift, follow `migration.md`.
 1. List every screen, API call, stored value, SDK and background behaviour in the native app.
 2. Treat the native code as the source of truth. Do not "improve" behaviour unless asked.
 3. Keep the native project untouched; build React Native in its own folder.

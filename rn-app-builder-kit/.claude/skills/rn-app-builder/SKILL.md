@@ -1,7 +1,7 @@
 ---
 name: rn-app-builder
 description: Plan, design, build, test, secure and crash-check React Native apps with simple commented code and saved context. Use for setup, features, UI, animation, bugs, release or resuming work.
-argument-hint: "[setup | plan | design | build | api | test | security | crash | release | resume | handoff] [details]"
+argument-hint: "[create | migrate | review | setup | plan | design | build | api | test | security | crash | release | resume | handoff] [details]"
 ---
 
 # React Native App Builder
@@ -30,6 +30,9 @@ Pick from the first word of the request. If none is given, infer it from the req
 
 | Mode | Read | Result |
 |---|---|---|
+| create | new-project.md, architecture.md, dependencies.md | New React Native CLI + TypeScript project that runs |
+| migrate | migration.md, architecture.md | Swift app audited, then moved feature by feature |
+| review | code-review.md | Findings by severity, using code-review-graph if installed |
 | setup | handoff.md, architecture.md | AI_CONTEXT, AGENTS.md and CLAUDE.md filled from the real code |
 | plan | planning.md, dependencies.md | Written plan; wait for approval |
 | design | design.md, responsive.md, motion-performance.md, localization-navigation.md | Screen design and motion table; wait for approval |
@@ -45,7 +48,7 @@ Pick from the first word of the request. If none is given, infer it from the req
 All reference files are in `references/` beside this file. `${CLAUDE_SKILL_DIR}` below means the folder that holds this file.
 
 ## Normal flow for a new feature
-plan → design → build → test → security → update AI_CONTEXT.
+plan → design → build → test → review → security → update AI_CONTEXT.
 Small bug fixes can skip plan and design, but never skip testing or the context update.
 
 ## First-time setup

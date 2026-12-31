@@ -32,6 +32,17 @@ rn-app-builder-kit/
 Versions change, so follow https://reactnative.dev/docs/set-up-your-environment
 Check with `node -v`, `java -version`, `adb --version`.
 
+## Optional: code-review-graph
+Needs Python 3.10+. Commit your work first, because it edits AI tool settings.
+```bash
+pipx install code-review-graph
+cd /path/to/MyApp
+code-review-graph install --platform claude-code
+code-review-graph build
+```
+Use `--platform cursor` or `opencode` for those tools. Then check `git diff`, add `.code-review-graph/` to `.gitignore` and restart the tool. Reviews still work without it.
+Source: https://github.com/tirth8205/code-review-graph
+
 ## 4A. Set up Claude Code
 Needs macOS 13+, Windows 10 1809+ or Ubuntu 20.04+, and 4 GB RAM.
 
@@ -81,6 +92,9 @@ setup -> plan -> [you approve] -> design -> [you approve] -> build one feature
 ```
 | You want | Type in Claude Code |
 |---|---|
+| New project | `/rn-app-builder create GymApp` |
+| Move a Swift app | `/rn-app-builder migrate /path/to/SwiftApp` |
+| Code review | `/rn-app-builder review` |
 | First setup | `/rn-app-builder setup` |
 | Plan | `/rn-app-builder plan login with OTP` |
 | Design | `/rn-app-builder design home screen` |

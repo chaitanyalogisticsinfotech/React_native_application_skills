@@ -8,7 +8,7 @@ It tells the AI how to work on a React Native app: plan first, write simple code
 ## How it works
 ```text
 Setup -> Plan -> (you approve) -> Design -> (you approve) -> Build one feature
-      -> Test -> Security check -> Save notes -> (you approve) -> Next feature
+      -> Test -> Code review -> Security check -> Save notes -> (you approve) -> Next feature
 ```
 Small bug fixes skip plan and design, but are still tested and noted.
 
@@ -16,6 +16,9 @@ Small bug fixes skip plan and design, but are still tested and noted.
 | Area | What the AI does | File |
 |---|---|---|
 | Main rules | Reads before writing, does not break working code, asks before risky steps | SKILL.md |
+| New project | Creates a React Native CLI + TypeScript app and its foundation | new-project.md |
+| Swift migration | Audit first, then one feature at a time, same behaviour | migration.md |
+| Code review | Checks what a change affects, using code-review-graph | code-review.md |
 | Planning | Asks what is needed, splits work into small tasks. Also native to React Native moves | planning.md |
 | Project structure | Folders, default libraries, data flow | architecture.md |
 | Code style | Simple TypeScript with comments, styled-components | coding-standards.md |
@@ -51,7 +54,7 @@ The area files are in `.claude/skills/rn-app-builder/references/`. The AI opens 
 Other tools and full setup: see `README.md`.
 
 ## Commands
-`setup` `plan` `design` `build` `api` `test` `security` `crash` `release` `resume` `handoff`
+`create` `migrate` `review` `setup` `plan` `design` `build` `api` `test` `security` `crash` `release` `resume` `handoff`
 
 Example: `/rn-app-builder crash app closes on profile screen`
 

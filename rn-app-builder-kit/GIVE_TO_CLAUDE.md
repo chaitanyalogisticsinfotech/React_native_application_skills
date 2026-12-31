@@ -1,6 +1,20 @@
 # First message to give Claude
 Copy the block that fits you. Fill in the brackets.
 
+## New CLI + TypeScript project
+```text
+Use the rn-app-builder skill. Run create mode.
+App name: [name]   Bundle ID: [com.company.app]
+Check my computer first, show me the plan and libraries, then wait for my OK.
+```
+
+## Swift to React Native
+```text
+Use the rn-app-builder skill. Run migrate mode.
+Swift app: [path]   New React Native folder: [path]
+Do Phase 1 audit only. Do not write app code. Wait for my confirmation.
+```
+
 ## Existing app
 ```text
 Use the rn-app-builder skill (.claude/skills/rn-app-builder/SKILL.md). Read it fully first.
